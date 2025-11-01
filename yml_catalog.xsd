@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <!-- Racine -->
+  <xs:element name="yml_catalog">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="shop">
+          <xs:complexType>
+            <xs:sequence>
+              
+              <!-- Bloc catégories -->
+              <xs:element name="categories">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="category" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute name="id" type="xs:string" use="required"/>
+                            <xs:attribute name="parentId" type="xs:string" use="optional"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <!-- Bloc offres -->
+              <xs:element name="offers">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="offer" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="url" type="xs:anyURI"/>
+                          <xs:element name="price" type="xs:decimal"/>
+                          <xs:element name="oldprice" type="xs:decimal" minOccurs="0"/>
+                          <xs:element name="categoryId" type="xs:string" maxOccurs="unbounded"/>
+                          <xs:element name="picture" type="xs:anyURI"/>
+                          <xs:element name="name" type="xs:string"/>
+                          <xs:element name="param">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute name="name" type="xs:string" use="required"/>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="description" type="xs:string"/>
+                          <xs:element name="vendor" type="xs:string"/>
+                          <xs:element name="model" type="xs:string"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:string" use="required"/>
+                        <xs:attribute name="available" type="xs:boolean" use="optional"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="date" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
